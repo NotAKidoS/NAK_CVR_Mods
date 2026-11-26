@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Text;
 using ABI_RC.Core.InteractionSystem;
 using ABI_RC.Core.UI;
 using ABI_RC.Systems.GameEventSystem;
@@ -43,8 +42,7 @@ internal static class Menu
 
     private static void Inject()
     {
-        string icon = "data:image/svg+xml;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(ReadResource("melon.svg")));
-        string script = $"{ReadResource("Menu.js")}({JsonConvert.ToString(ReadResource("Menu.css"))}, {JsonConvert.ToString(icon)});";
+        string script = $"{ReadResource("Menu.js")}({JsonConvert.ToString(ReadResource("Menu.css"))}, {JsonConvert.ToString(ReadResource("melon.svg"))});";
         _view.View.InternalView.ExecuteScript(script);
     }
 

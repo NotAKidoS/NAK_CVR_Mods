@@ -11,7 +11,7 @@
     const root = el('div', 'content root-content hidden');
     root.id = 'mowods';
     root.innerHTML = '<div class="list-filter">'
-        + '<h1><img class="mowods-melon" src="' + icon + '">' + title + '</h1>'
+        + '<h1><div class="mowods-melon">' + icon + '</div>' + title + '</h1>'
         + '<div class="mowods-search">'
         + '<div class="mowods-search-icon"></div>'
         + '<div class="mowods-hint">Search</div>'
@@ -513,9 +513,8 @@
     // hidden spacer in home actions row (same slot UI Expansion Kit used)
     const homeButton = document.querySelector('#empty-home-button-block .action-btn');
     homeButton.removeAttribute('style');
-    homeButton.innerHTML = '';
-    homeButton.appendChild(img(icon));
-    homeButton.appendChild(document.createTextNode(title));
+    // inline svg. newer clients send data urls to the resource handler, which cannot load them
+    homeButton.innerHTML = '<div class="mowods-home-melon">' + icon + '</div>' + title;
     homeButton.addEventListener('click', () => {
         changeTab('mowods', homeButton);
         homeButton.classList.remove('active');
