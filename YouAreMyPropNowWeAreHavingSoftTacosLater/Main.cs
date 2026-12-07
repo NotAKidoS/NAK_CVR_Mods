@@ -5,6 +5,7 @@ using ABI_RC.Core.IO;
 using ABI_RC.Core.Player;
 using ABI_RC.Core.PropManagement;
 using ABI_RC.Systems.ContentClones;
+using ABI_RC.Systems.ContentLoading;
 using ABI_RC.Systems.GameEventSystem;
 using ABI_RC.Systems.Movement;
 using ABI.CCK.Components;
@@ -127,7 +128,7 @@ public class YouAreMyPropNowWeAreHavingSoftTacosLaterMod : MelonMod
         }
 
         // Destroy props not respawned in time
-        if (_heldProps.Count != heldCount && !CVRObjectLoader.Instance._isLoadingWorldToJoin)
+        if (_heldProps.Count != heldCount && !WorldLoader._isLoadingWorldToJoin)
             StartWorldLoadTimer();
     }
 
@@ -216,7 +217,7 @@ public class YouAreMyPropNowWeAreHavingSoftTacosLaterMod : MelonMod
         DeleteHeldProps(); // no more chances
     }
 
-    private static void OnWorldUnload(string _, CVRObjectLoader.WorldLoadIntent __)
+    private static void OnWorldUnload(string _, WorldLoader.WorldLoadIntent __)
     {
         StopWorldLoadTimer();
 
@@ -299,7 +300,7 @@ public class YouAreMyPropNowWeAreHavingSoftTacosLaterMod : MelonMod
 
     private static void PlacePropInAdditiveContentScene(GameObject wrapper)
     {
-        Scene scene = SceneManager.GetSceneByName(CVRObjectLoader.AdditiveContentSceneName);
+        Scene scene = SceneManager.GetSceneByName(WorldLoader.AdditiveContentSceneName);
         if (scene.isLoaded) SceneManager.MoveGameObjectToScene(wrapper, scene);
     }
 
