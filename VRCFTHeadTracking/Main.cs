@@ -54,10 +54,10 @@ public class VRCFTHeadTrackingMod : MelonMod
         [HarmonyPatch(typeof(OSCAvatarModule), "RegisterFaceTrackingParameters")]
         private static void Postfix_OSCAvatarModule_RegisterFaceTrackingParameters(
             OSCAvatarModule __instance, Node<IDictionary<string, OscParameterNode>> parametersNode,
-            List<string> extraParameters, ref bool __result)
+            List<string> extraParameters)
         {
             if (ReferenceEquals(extraParameters, HeadTrackingData.ParameterNames)) return;
-            __result |= __instance.RegisterFaceTrackingParameters(parametersNode, HeadTrackingData.ParameterNames);
+            __instance.RegisterFaceTrackingParameters(parametersNode, HeadTrackingData.ParameterNames);
         }
     }
 }
