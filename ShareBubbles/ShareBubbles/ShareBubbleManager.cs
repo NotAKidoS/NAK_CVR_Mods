@@ -3,6 +3,7 @@ using ABI_RC.Core.Networking.IO.Instancing;
 using ABI_RC.Core.Player;
 using ABI_RC.Core.Savior;
 using ABI_RC.Core.UI;
+using ABI_RC.Systems.ContentLoading;
 using ABI_RC.Systems.GameEventSystem;
 using ABI_RC.Systems.Gravity;
 using NAK.ShareBubbles.Impl;
@@ -237,7 +238,7 @@ public class ShareBubbleManager
             bubbleRootObject.SetActive(true);
             
             // Move to Additive scene to prevent being hit by shader replacement on VR switch
-            SceneManager.MoveGameObjectToScene(bubbleRootObject, SceneManager.GetSceneByName(CVRObjectLoader.AdditiveContentSceneName));
+            SceneManager.MoveGameObjectToScene(bubbleRootObject, SceneManager.GetSceneByName(WorldLoader.AdditiveContentSceneName));
 
             Transform bubbleTransform = bubbleRootObject.transform.GetChild(0);
             if (bubbleTransform == null)
