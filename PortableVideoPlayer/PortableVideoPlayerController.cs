@@ -3,6 +3,7 @@ using ABI_RC.Core.InteractionSystem;
 using ABI_RC.Core.IO;
 using ABI_RC.Core.Player;
 using ABI_RC.Core.Savior;
+using ABI_RC.Systems.ContentLoading;
 using ABI_RC.Systems.GameEventSystem;
 using ABI_RC.Systems.InputManagement;
 using ABI_RC.VideoPlayer.Scripts;
@@ -76,7 +77,7 @@ public class PortableVideoPlayerController : MonoBehaviour
 
     #region Linking
 
-    private void OnWorldUnload(string _, CVRObjectLoader.WorldLoadIntent __) => Unlink();
+    private void OnWorldUnload(string _, WorldLoader.WorldLoadIntent __) => Unlink();
 
     private static bool TryGetUi(CVRVideoPlayer player, out ViewManagerVideoPlayer ui)
     {
