@@ -2,7 +2,7 @@
   "_id": 299,
   "name": "Mowods",
   "modversion": "1.0.1",
-  "gameversion": "2026.3.0",
+  "gameversion": "2026.4.0",
   "loaderversion": "0.7.2",
   "modtype": "Mod",
   "author": "NotAKidoS",
@@ -18,7 +18,7 @@
   "requirements": [
     "None"
   ],
-  "downloadlink": "https://github.com/NotAKidoS/NAK_CVR_Mods/releases/download/r51/Mowods.dll",
+  "downloadlink": "https://github.com/NotAKidoS/NAK_CVR_Mods/releases/download/r52/Mowods.dll",
   "sourcelink": "https://github.com/NotAKidoS/NAK_CVR_Mods/tree/main/Mowods/",
   "changelog": "- Fixed melon icon not loading on newer clients",
   "embedcolor": "#f61963"
